@@ -183,11 +183,12 @@ p {
 }
 
 .button {
+  /* Main Btn that shows up .a */
   display: inline-block;
 
   padding: 0.9rem 1.5rem;
 
-  background: var(--color-secondary);
+  background: var(--color-secondary); /*this is the red color*/
   color: var(--color-white);
 
   font-weight: 700;
@@ -1493,4 +1494,67 @@ p {
     font-size: 0.8rem;
   }
 
+}
+
+
+
+.staff-login-page {
+  max-width: 480px;
+  margin: 48px auto;
+  padding: 0 16px;
+  color: #242424;
+}
+
+.staff-login-page h1 {
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+#staff-form {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #e5ddd4;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 8%);
+}
+
+#staff-form label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+#password-label {
+  color: #663019;
+}
+
+#staff-form input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #8b8178;
+  border-radius: 6px;
+  font: inherit;
+}
+
+#staff-form button {
+  padding: 12px;
+  border: 0;
+  border-radius: 6px;
+  background: #8b2e1a;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#staff-form :focus-visible {
+  outline: 3px solid #2663a6;
+  outline-offset: 3px;
+}
+
+#staff-form [role="status"] {
+  margin: 0;
 }

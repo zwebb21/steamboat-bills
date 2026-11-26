@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-
+import StaffLoginPage from "./pages/staff/login/page.jsx";
 import Home from "./pages/Home";
 import Menu from "./pages/Menu";
 import Story from "./pages/Story";
@@ -14,6 +14,7 @@ function App() {
         <Route path="/story" element={<Story />} />
         <Route path="/catering" element={<Catering />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/staff/login" element={<StaffLoginPage />} />
       </Routes>
     </BrowserRouter>
   );
