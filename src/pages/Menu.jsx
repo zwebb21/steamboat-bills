@@ -5,6 +5,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import OrderOptions from "../components/OrderOptions";
 import menuData from "../data/menuData";
+import styles from "./menu.module.css";
 
 function Menu() {
   useEffect(() => {
@@ -15,6 +16,20 @@ function Menu() {
       });
   }, []);
 
+  //useState hook to create a state variable for the search term
+  const [searchTerm, setSearchTerm] = useState("");
+
+  const query = searchTerm.trim().toLowerCase();
+
+  const visibleCategories = menuData
+    .map((category) => ({
+      ...category,
+      items: category.items.filter((item) =>
+        item.name.toLowerCase().includes(query)
+      ),
+    }))
+    .filter((category) => category.items.length > 0);
+  //app lives here in return
   return (
     <>
       <Navbar />
@@ -31,12 +46,25 @@ function Menu() {
               Explore our selection of seafood, Cajun favorites, po-boys, sides,
               and more.
             </p>
+
+            {/*Start of Search Menu  */}
+            <>
+              <div className={styles.search}>
+                <label htmlFor="menu-search">Search menu</label>
+                <input
+                  id="menu-search"
+                  type="search"
+                  value={searchTerm}
+                  onChange={(event) => setSearchTerm(event.target.value)}
+                />
+              </div>
+            </>
           </div>
         </section>
 
         <section className="menu-navigation">
           <div className="container menu-navigation-inner">
-            {menuData.map((category) => (
+            {visibleCategories.map((category) => (
               <a key={category.id} href={`#${category.id}`}>
                 {category.title}
               </a>
@@ -48,8 +76,12 @@ function Menu() {
         {/* The0 menu content actually starts  here  */}
         <section className="menu-content">
           <div className="container">
-            {/* Here i have a map that goes thru each menu catergory and look gor the id */}
-            {menuData.map((category) => (
+            {visibleCategories.length === 0 && (
+              <p>No dishes match your search. Try another dish name.</p>
+            )}
+
+            {/* visibleCategories Map ={ Here i have a map that goes thru each menu catergory and look for the id */}
+            {visibleCategories.map((category) => (
               <section className="menu-category" key={category.id}>
                 <h2>{category.title}</h2>
 
@@ -59,9 +91,14 @@ function Menu() {
                   className="menu-category-image"
                 />
                 <div className="menu-items">
-                  {category.items.map((item) => (
-                    <MenuItem key={item.name} item={item} />
-                  ))}
+                  {category.items
+                    .filter((item) =>
+                      item.name.toLowerCase().includes(searchTerm.toLowerCase())
+                    )
+
+                    .map((item) => (
+                      <MenuItem key={item.name} item={item} />
+                    ))}
                 </div>
               </section>
             ))}
