@@ -1507,3 +1507,16 @@ border-radius:3px;
   }
 
 }
+.profile {
+  margin-top: 2.2rem;
+  display: flex;
+  gap: 2.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.Profile-titles {
+  text-align: center;
+  margin-top: 2.2rem;
+  color: var(--color-muted);
+}

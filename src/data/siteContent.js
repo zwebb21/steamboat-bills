@@ -1,3 +1,8 @@
+
+import billPhoto from "../assets/profiles/bill.png";
+import chefPhoto from "../assets/profiles/woman.png";
+import enginerPhoto from "../assets/profiles/man.png";
+
 const siteContent = {
     hero: {
       eyebrow: "Real Authentic Seafood",
@@ -72,6 +77,8 @@ const siteContent = {
       
         link: "/story",
       
+
+        //sections is an array for all the paragraphs on each story section 
         sections: [
           {
             eyebrow: "The Beginning · 1982",
@@ -170,6 +177,30 @@ const siteContent = {
       formUrl:
         "https://docs.google.com/forms/d/e/1FAIpQLSf-jjkUW5G8RLH9j01lJmlCj49gySlY_lctFMxA1TnrzQugrQ/viewform?usp=publish-editor",
     },
+
+
+    profiles:{
+      title: "Meet Our Team",
+      description: "Get to know the people behind Steamboat Bill's.",
+      members: [
+        {
+          image: enginerPhoto,
+          name: "Zarius Webb",
+          role: "Software Engineer",
+        },
+        {
+          image:billPhoto,
+          name: "William 'Bill' Vidrine",
+          role: "Founder",
+        },
+        {
+          image: chefPhoto,
+          name: "Chef Boy Ardee",
+          role: "Head Chef",
+        }
+      ]
+    },
+
   };
   
   export default siteContent;
